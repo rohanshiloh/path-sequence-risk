@@ -59,7 +59,7 @@ system"l var.q";
 
 / ======================= would it have warned you? =======================
 / fit on the first half of market j, then see where the second half lands
-.path.wf:{[j] ss:(.path.rule[60;(.path.mkt[103+2*j;.path.T])`r])`s; h:.path.T div 2; s1:h#ss; s2:h _ ss;
+.path.wf:{[j] st:(.path.rule[60;(.path.mkt[103+2*j;.path.T])`r])`s; h:.path.T div 2; s1:h#st; s2:h _ st;
   V:.path.lives[s1;.path.sb[501+2*j;h;h;1000;21]]; p:.path.pct[;V`md]; q:.path.pct[;V`du];
   `m`sr1`h1`p05`p50`p95`md2`d1`dp95`du2!(j;.path.sr s1;.path.mdd s1;p .05;p .5;p .95;.path.mdd s2;.path.tuw s1;q .95;.path.tuw s2)}
 
