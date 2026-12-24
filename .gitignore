@@ -4,6 +4,7 @@ __pycache__/
 dumpResults.txt
 *.pdf
 var.q
+var_mirror.py
 
 # GitHub Python template
 # Byte-compiled / optimized / DLL files
@@ -16,7 +17,6 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-build/
 develop-eggs/
 dist/
 downloads/
