@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+*.pyc
+dumpResults.txt
+*.pdf
+var.q
