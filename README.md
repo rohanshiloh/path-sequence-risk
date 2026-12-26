@@ -47,4 +47,4 @@ cd ~/Code/path-sequence-risk && python3 path_check.py
 
 ## Status
 
-`mirror.py` runs, and every number in the paper comes from it. `dump.q` has not yet been run in q.
+`q dump.q` passes all 104 tests on KDB-X 5.0. q agrees with `mirror.py` to 1e-12 or better on every statistic, and digit for digit on every bootstrap index and day count. `path_check.py` has not yet been run.

@@ -72,7 +72,7 @@ for f_, tol in [('h1', 1e-9), ('p05', 1e-9), ('p95', 1e-9), ('md2', 1e-9), ('d1'
     t(f'panel: {f_}, fourteen markets', f'max abs {q([p[f_] for p in PN])}-W`{f_}', tol)
 P = R['pw']
 t(f'panel: {P["inband"]} of 14 inside the 90% band', f'abs {P["inband"]}-sum W[`md2] within\'flip W[`p05`p95]', 0)
-t(f'panel: history\'s drawdown beaten {P["over_h"]} times, the 95th percentile {P["over_b"]}', f'abs[{P["over_h"]}-sum W[`md2]>W`h1]+abs {P["over_b"]}-sum W[`md2]>W`p95', 0)
+t(f'panel: history beaten {P["over_h"]} times, the 95th {P["over_b"]}', f'abs[{P["over_h"]}-sum W[`md2]>W`h1]+abs {P["over_b"]}-sum W[`md2]>W`p95', 0)
 if 'p1' in R:
     Q = R['p1']
     sec("Part I's strips, reordered")

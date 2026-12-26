@@ -133,7 +133,7 @@ W:.path.wf each til 14;
 .t.run["panel: dp95, fourteen markets";{max abs 3745 3206 2687 2029 3047 3743 1642 1330 2524 3738 2509 2844 3581 1771-W`dp95};0];
 .t.run["panel: du2, fourteen markets";{max abs 2619 1384 1140 978 967 3549 1063 2419 885 2728 1870 964 1874 2565-W`du2};0];
 .t.run["panel: 12 of 14 inside the 90% band";{abs 12-sum W[`md2] within'flip W[`p05`p95]};0];
-.t.run["panel: history's drawdown beaten 8 times, the 95th percentile 2";{abs[8-sum W[`md2]>W`h1]+abs 2-sum W[`md2]>W`p95};0];
+.t.run["panel: history beaten 8 times, the 95th 2";{abs[8-sum W[`md2]>W`h1]+abs 2-sum W[`md2]>W`p95};0];
 
 / ---- Part I's strips, reordered
 f:.path.f[];
