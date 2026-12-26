@@ -1,7 +1,8 @@
-/ dump.q - the tests. Run: q dump.q   (var.q beside it). Expected values are mirror.py's, unless the test is an identity
+/ dump.q - the tests. Run: q dump.q   (var.q beside it). Expected values are mirror.py's, unless the test is an identity.
+/ Each test is a niladic lambda: it uses neither x nor y nor z as a name, or q would make it a function of them
 system"l path.q";
 .t.F:0; .t.N:0;
-.t.run:{[name;f;tol] r:@[{(1b;x[])};f;{(0b;x)}]; e:$[r 0;"f"$r 1;0w]; p:(e<=tol)&not null e;
+.t.run:{[name;f;tol] r:@[{(1b;x[])};f;{(0b;x)}]; e:$[r 0;@["f"$;r 1;0w];0w]; p:(e<=tol)&not null e;
   .t.F+:not p; .t.N+:1; -1 (60$name),$[p;"PASS  ";"FAIL  "],$[r 0;string e;"'",r 1];}
 
 / ---- the market and the strategy
@@ -15,8 +16,8 @@ system"l path.q";
 .t.run["rule: a dollar becomes 4.69";{abs 4.693505669204912-prd 1+.path.s};1e-08];
 
 / ---- one vector, two orders
-.t.run["toy: same final wealth";{x:.1 .1 .1 -.1 -.1 -.1; y:.1 -.1 .1 -.1 .1 -.1; abs (prd 1+x)-prd 1+y};1e-12];
-.t.run["toy: drawdowns 27.1% and 11.8%";{x:.1 .1 .1 -.1 -.1 -.1; y:.1 -.1 .1 -.1 .1 -.1; abs[0.271-.path.mdd x]+abs 0.11791-.path.mdd y};1e-12];
+.t.run["toy: same final wealth";{a:.1 .1 .1 -.1 -.1 -.1; b:.1 -.1 .1 -.1 .1 -.1; abs (prd 1+a)-prd 1+b};1e-12];
+.t.run["toy: drawdowns 27.1% and 11.8%";{a:.1 .1 .1 -.1 -.1 -.1; b:.1 -.1 .1 -.1 .1 -.1; abs[0.271-.path.mdd a]+abs 0.11791-.path.mdd b};1e-12];
 .t.run["toy: a permutation keeps prd, not mdd";{x:.path.s 3000+til 500; p:x iasc .var.u[5;500]; $[(1e-12>abs (prd 1+x)-prd 1+p)&.path.mdd[x]<>.path.mdd p;0f;1f]};0];
 
 / ---- the bootstraps

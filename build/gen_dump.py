@@ -20,8 +20,8 @@ t('rule: the historical drawdown', f'abs {q(H["mdd"])}-.path.mdd .path.s', 1e-9)
 t('rule: the longest spell under water, in days', f'abs {H["tuw"]}-.path.tuw .path.s', 0)
 t('rule: a dollar becomes 4.69', f'abs {q(H["last"])}-prd 1+.path.s', 1e-8)
 sec('one vector, two orders')
-t('toy: same final wealth', 'x:.1 .1 .1 -.1 -.1 -.1; y:.1 -.1 .1 -.1 .1 -.1; abs (prd 1+x)-prd 1+y', 1e-12)
-t('toy: drawdowns 27.1% and 11.8%', f'x:.1 .1 .1 -.1 -.1 -.1; y:.1 -.1 .1 -.1 .1 -.1; abs[{q(R["toy"]["md"][0])}-.path.mdd x]+abs {q(R["toy"]["md"][1])}-.path.mdd y', 1e-12)
+t('toy: same final wealth', 'a:.1 .1 .1 -.1 -.1 -.1; b:.1 -.1 .1 -.1 .1 -.1; abs (prd 1+a)-prd 1+b', 1e-12)
+t('toy: drawdowns 27.1% and 11.8%', f'a:.1 .1 .1 -.1 -.1 -.1; b:.1 -.1 .1 -.1 .1 -.1; abs[{q(R["toy"]["md"][0])}-.path.mdd a]+abs {q(R["toy"]["md"][1])}-.path.mdd b', 1e-12)
 t('toy: a permutation keeps prd, not mdd', 'x:.path.s 3000+til 500; p:x iasc .var.u[5;500]; $[(1e-12>abs (prd 1+x)-prd 1+p)&.path.mdd[x]<>.path.mdd p;0f;1f]', 0)
 sec('the bootstraps')
 N = 'n:.path.n; '
@@ -83,10 +83,11 @@ if 'p1' in R:
     t('the worst ten days: 99th percentile, IID', f'abs {q(Q["w10i99"])}-.path.pct[.99;.path.w10 each f .path.iid[701;500;500;2000]]', 1e-4)
     t('the worst ten days: 99th percentile, stationary', f'abs {q(Q["w10s99"])}-.path.pct[.99;.path.w10 each f .path.sb[703;500;500;2000;10]]', 1e-4)
     t('drawdown of the P&L', f'abs {q(Q["dd"])}-.path.pdd f', 1e-4)
-head = '''/ dump.q - the tests. Run: q dump.q   (var.q beside it). Expected values are mirror.py's, unless the test is an identity
+head = '''/ dump.q - the tests. Run: q dump.q   (var.q beside it). Expected values are mirror.py's, unless the test is an identity.
+/ Each test is a niladic lambda: it uses neither x nor y nor z as a name, or q would make it a function of them
 system"l path.q";
 .t.F:0; .t.N:0;
-.t.run:{[name;f;tol] r:@[{(1b;x[])};f;{(0b;x)}]; e:$[r 0;"f"$r 1;0w]; p:(e<=tol)&not null e;
+.t.run:{[name;f;tol] r:@[{(1b;x[])};f;{(0b;x)}]; e:$[r 0;@["f"$;r 1;0w];0w]; p:(e<=tol)&not null e;
   .t.F+:not p; .t.N+:1; -1 (60$name),$[p;"PASS  ";"FAIL  "],$[r 0;string e;"'",r 1];}'''
 tail = '''
 -1 $[.t.F;string[.t.F]," of ",string[.t.N]," FAILED";"all ",string[.t.N]," passed"];
