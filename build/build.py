@@ -41,10 +41,7 @@ def grab(name, *keys):
     return '\n'.join(o)
 def strip_c(x): return re.sub(r'\s{2,}/ .*$', '', x, flags=re.M)   # listings in the text lose their trailing comments
 G = lambda *k: strip_c(grab('path.q', *k))
-SERIES = ('<b>Day, Life, Order, Path &amp; Cash in q/KDB+</b> · I. Day: <a href="https://rohanshiloh.github.io/var-agg/">Market Risk VaR</a> · '
-          'II. Life: <a href="https://rohanshiloh.github.io/xva-ccr/xVA.html">Counterparty Risk and xVA</a> · III. Order: '
-          '<a href="https://rohanshiloh.github.io/Pre-Trade-Risk/">Pre-Trade Risk</a> · IV. Path, this paper · V. Cash: '
-          '<a href="https://rohanshiloh.github.io/intraday-liquidity/">Intraday Liquidity</a>')
+SERIES = '<style>.series5{margin:18px 0 10px;padding:12px 18px 12px 16px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 4%,transparent);border-radius:0 6px 6px 0;width:fit-content}.series5 .q-head{font-family:var(--sans,sans-serif);font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}.series5 ol{list-style:none;margin:0;padding:0}.series5 li{display:flex;align-items:baseline;gap:12px;font-family:var(--display,serif);font-size:17px;line-height:1.5;text-align:left}.series5 .q-n{width:2.1em;text-align:right;font-size:14px;font-weight:500;letter-spacing:.08em;color:var(--muted)}.series5 .q-w{width:4.2em;font-family:var(--sans,sans-serif);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.series5 .q-t{font-style:italic;color:var(--fg);text-decoration:none}.series5 a.q-t{border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}.series5 a.q-t:hover{color:var(--accent);border-bottom-color:var(--accent)}.series5 .cur .q-t{font-weight:600}.series5 .cur .q-n,.series5 .cur .q-w{color:var(--accent)}.series5 .q-here{font-family:var(--mono,monospace);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--accent);padding:1px 7px;border-radius:3px;position:relative;top:-2px}</style><nav class="series5" aria-label="Day, Life, Order, Path &amp; Cash in q/KDB+"><div class="q-head">Day, Life, Order, Path &amp; Cash in q/KDB+</div><ol><li><span class="q-n">I</span><span class="q-w">Day</span><a class="q-t" href="https://rohanshiloh.github.io/var-agg/">Market Risk VaR</a></li><li><span class="q-n">II</span><span class="q-w">Life</span><a class="q-t" href="https://rohanshiloh.github.io/xva-ccr/xVA.html">Counterparty Risk and xVA</a></li><li><span class="q-n">III</span><span class="q-w">Order</span><a class="q-t" href="https://rohanshiloh.github.io/Pre-Trade-Risk/">Pre-Trade Risk</a></li><li class="cur"><span class="q-n">IV</span><span class="q-w">Path</span><span class="q-t">Monte Carlo Paths</span><span class="q-here">this page</span></li><li><span class="q-n">V</span><span class="q-w">Cash</span><a class="q-t" href="https://rohanshiloh.github.io/intraday-liquidity/">Intraday Liquidity</a></li></ol></nav>'
 MH = 'https://rohanshiloh.github.io/mcmc-metropolis-hastings/'; GB = 'https://rohanshiloh.github.io/mcmc-gibbs-sampling/'
 NT = sum(1 for l in src('dump.q').split('\n') if l.startswith('.t.run["'))
 PN = R['panel']
@@ -52,7 +49,7 @@ B = []   # the page, in order
 
 # =================================================================== header
 B.append(f'''<header><div><div class="kicker">Sequence risk: one strategy, two thousand lives</div><h1>Path</h1><span class="subbox">Monte Carlo Paths and the Risk in the Sequence of Returns, in <span style="white-space:nowrap">q/KDB+</span></span>
-<div class="byline">{SERIES}</div>
+{SERIES}
 <div class="byline"><a href="https://rohanshiloh.github.io/path-sequence-risk/" style="color:inherit;text-decoration:none">rohanshiloh.github.io/path-sequence-risk</a> · rohanshiloh@outlook.com</div>
 <div class="byline">companions: <a href="{MH}">MCMC Sampling with q/KDB+</a>, chapters one to six</div></div>
 <div class="meta">kdb+ 4.0 or later · KDB-X<br>~/Code/path-sequence-risk<br>pure q · var.q<br>{NT} tests pass in KDB-X 5.0<br><button class="themebtn" id="themebtn" type="button" aria-label="Switch colour theme">Theme: auto</button></div></header>''')
@@ -315,7 +312,6 @@ page = f'''<!DOCTYPE html>
 <script>MathJax={{tex:{{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]}},options:{{skipHtmlTags:['script','style','textarea','pre','code']}},svg:{{fontCache:'global'}}}};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" defer></script>
 </head><body><div class="sheet">
-<div class="aibox" role="note">This Article is AI Generated</div>
 {body}
 </div><a class="totop" href="#contents">Contents ↑</a>
 <script>const D={json.dumps(DJ, separators=(',', ':'))};
