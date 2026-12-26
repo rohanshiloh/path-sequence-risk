@@ -48,7 +48,7 @@ PN = R['panel']
 B = []   # the page, in order
 
 # =================================================================== header
-B.append(f'''<header><div><div class="kicker">Sequence risk: one strategy, two thousand lives</div><h1>Path</h1><span class="subbox">Monte Carlo Paths and the Risk in the Sequence of Returns, in <span style="white-space:nowrap">q/KDB+</span></span>
+B.append(f'''<header><div><div class="kicker">Sequence risk: one strategy, two thousand lives</div><h1>Path Risk</h1><span class="subbox">Monte Carlo Paths and the Risk in the Sequence of Returns, in <span style="white-space:nowrap">q/KDB+</span></span>
 {SERIES}
 <div class="byline"><a href="https://rohanshiloh.github.io/path-sequence-risk/" style="color:inherit;text-decoration:none">rohanshiloh.github.io/path-sequence-risk</a> · rohanshiloh@outlook.com</div>
 <div class="byline">companions: <a href="{MH}">MCMC Sampling with q/KDB+</a>, chapters one to six</div></div>
@@ -306,7 +306,7 @@ DJ = dict(D, toy=[[.1, .1, .1, -.1, -.1, -.1], [.1, -.1, .1, -.1, .1, -.1]], H=H
           panel=PN, p1=({k: Q[k] for k in ('w10', 'sq10')} if Q else None), n=7560)
 JS = open(os.path.join(HERE, 'fig.js')).read()
 page = f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Path — Monte Carlo Paths and the Risk in the Sequence of Returns, in q/KDB+</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Path Risk — Monte Carlo Paths and the Risk in the Sequence of Returns, in q/KDB+</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>{CSS}</style>
 <script>MathJax={{tex:{{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]}},options:{{skipHtmlTags:['script','style','textarea','pre','code']}},svg:{{fontCache:'global'}}}};</script>

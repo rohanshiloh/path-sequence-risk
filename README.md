@@ -1,4 +1,4 @@
-# Path
+# Path Risk
 
 **[Monte Carlo Paths and the Risk in the Sequence of Returns, in q/KDB+](https://rohanshiloh.github.io/path-sequence-risk/)**
 
